@@ -1,0 +1,34 @@
+# https://github.com/hindsightai/hindsight/blob/main/charts/hindsight/values.yaml
+
+# Disable the chart's Ingress — we ship our own (cilium, dual split /v1 + /).
+ingress:
+  enabled: false
+
+# External Postgres (CNPG). Disabling the chart-bundled StatefulSet keeps
+# postgres auth.password out of the rendered manifest (chart hardcodes it).
+# databaseUrl override is required: the chart's helper redacts the password
+# to literal '***' in the rendered URL even with postgresql.enabled=false.
+# $(POSTGRES_PASSWORD) is resolved by kubelet from the secretKeyRef above it.
+postgresql:
+  enabled: false
+  external:
+    host: cnpg-hindsight-rw
+    port: 5432
+    database: hindsight
+    username: hindsight
+    password: PLACEHOLDER
+databaseUrl: "postgresql://hindsight:$(POSTGRES_PASSWORD)@cnpg-hindsight-rw:5432/hindsight"
+
+# Tell the chart to inject every key from this Secret as env vars (envFrom),
+# and skip rendering its own Secret (which would otherwise base64-encode
+# api.secrets into manifests/hindsight/manifests.yaml).
+# Required keys: postgres-password, HINDSIGHT_API_LLM_API_KEY
+# Optional:     HINDSIGHT_API_LLM_BASE_URL (filled once provider endpoint is set)
+existingSecret: hindsight-secrets
+
+# openai-compatible: model and base url will be filled once provider is decided
+api:
+  env:
+    HINDSIGHT_API_LLM_PROVIDER: "openai"
+    HINDSIGHT_API_LLM_MODEL: "openai/gpt-oss-120b"
+    # HINDSIGHT_API_LLM_BASE_URL: "https://api.example.com/v1"

@@ -1,0 +1,33 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: hindsight
+  annotations:
+    kube-vip.io/loadbalancerIPs: 192.168.14.17
+    cert-manager.io/cluster-issuer: "local-ca-issuer"
+spec:
+  ingressClassName: cilium
+  # chart's bundled ingress is disabled; routing follows the chart's split:
+  # /v1/* -> api service, everything else -> control-plane
+  rules:
+  - host: hindsight.irminsul
+    http:
+      paths:
+      - path: /v1
+        pathType: Prefix
+        backend:
+          service:
+            name: hindsight-api
+            port:
+              number: 8888
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: hindsight-control-plane
+            port:
+              number: 3000
+  tls:
+  - hosts:
+    - hindsight.irminsul
+    secretName: hindsight-certificate
