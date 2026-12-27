@@ -254,6 +254,31 @@ spec:
 apiVersion: external-secrets.io/v1
 kind: ExternalSecret
 metadata:
+  name: cnpg-hindsight-app-user
+  namespace: hindsight
+spec:
+  data:
+  - remoteRef:
+      key: kv/nekropolis/hindsight/postgres-app-user
+      property: username
+    secretKey: username
+  - remoteRef:
+      key: kv/nekropolis/hindsight/postgres-app-user
+      property: password
+    secretKey: password
+  refreshInterval: 1h0m0s
+  refreshPolicy: Periodic
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: openbao-backend
+  target:
+    name: cnpg-hindsight-app-user
+    template:
+      type: kubernetes.io/basic-auth
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
   name: cnpg-hindsight-superuser
   namespace: hindsight
 spec:
@@ -346,6 +371,8 @@ spec:
     initdb:
       database: hindsight
       owner: hindsight
+      secret:
+        name: cnpg-hindsight-app-user
   imageCatalogRef:
     apiGroup: postgresql.cnpg.io
     kind: ClusterImageCatalog

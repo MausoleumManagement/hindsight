@@ -18,5 +18,8 @@ spec:
     initdb:
       database: hindsight
       owner: hindsight
+      secret:
+        name: cnpg-hindsight-app-user
+
   storage:
     size: 10Gi
