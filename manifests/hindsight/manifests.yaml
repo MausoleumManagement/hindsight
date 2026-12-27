@@ -313,13 +313,21 @@ spec:
       property: password
     secretKey: postgres-password
   - remoteRef:
-      key: kv/nekropolis/hindsight/llm-api-key
+      key: kv/nekropolis/hindsight/hindsight-secrets
       property: api-key
     secretKey: HINDSIGHT_API_LLM_API_KEY
   - remoteRef:
-      key: kv/nekropolis/hindsight/llm-api-key
+      key: kv/nekropolis/hindsight/hindsight-secrets
       property: api-url
     secretKey: HINDSIGHT_API_LLM_BASE_URL
+  - remoteRef:
+      key: kv/nekropolis/hindsight/hindsight-secrets
+      property: model-name
+    secretKey: HINDSIGHT_API_LLM_MODEL
+  - remoteRef:
+      key: kv/nekropolis/hindsight/hindsight-secrets
+      property: llm-provider
+    secretKey: HINDSIGHT_API_LLM_PROVIDER
   refreshInterval: 1h0m0s
   refreshPolicy: Periodic
   secretStoreRef:
