@@ -391,3 +391,16 @@ spec:
     size: 10Gi
   superuserSecret:
     name: cnpg-hindsight-superuser
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: hindsight
+  namespace: hindsight
+spec:
+  cluster:
+    name: cnpg-hindsight
+  extensions:
+  - name: vector
+  name: hindsight
+  owner: hindsight

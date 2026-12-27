@@ -18,3 +18,4 @@ resources:
   - ingress.yaml
   - externalsecrets.yaml
   - cnpg-cluster.yaml
+  - cnpg-database.yaml

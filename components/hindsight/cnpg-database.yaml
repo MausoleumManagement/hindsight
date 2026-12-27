@@ -1,0 +1,13 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: hindsight
+spec:
+  name: hindsight
+  owner: hindsight
+  cluster:
+    name: cnpg-hindsight
+  extensions:
+    # hindsight requires pgvector
+  - name: vector
+
